@@ -1,23 +1,59 @@
 # Wild Bug Hunt: Python
 
-A local debugging playground for developers. Each challenge is a small,
-deliberately broken Python project with one bug and a failing test. Fix the
-code until the tests pass.
+[![CI](https://img.shields.io/badge/CI-Gitea%20Actions-2088FF?logo=gitea&logoColor=white)](https://git.wild-devs.net/WildDevs/wild-bug-hunt-python/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.wild-devs.net)
+[![Python 3.13+](https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 
-No account, no cloud, no Docker, no runtime dependencies. Python 3.13 or newer
-is enough.
+A hands-on debugging playground for IT learners. Nine small Python projects,
+each with one realistic bug and a failing test. Read the failure, form a
+hypothesis, change the smallest amount of code, and run the test again. The
+failing test is the lesson.
+
+The track uses the standard library and `unittest` only. There is no account,
+no cloud, no Docker, no telemetry and no install step. Python 3.13 or newer is
+enough.
+
+Built by [Wild Devs](https://wild-devs.net). Questions and feedback are welcome
+in the [Discord](https://discord.wild-devs.net).
 
 ## Quick start
 
 ```bash
-git clone <repo>
+git clone https://git.wild-devs.net/WildDevs/wild-bug-hunt-python.git
 cd wild-bug-hunt-python
 python scripts/bug_hunt.py list
 python scripts/bug_hunt.py check 01-pagination-off-by-one
 ```
 
-The tests use the standard library `unittest` runner, so there is no install
-step.
+Open `challenges/01-pagination-off-by-one/README.md` for the scenario, the
+expected behavior and three hints. German translations are in `README.de.md`.
+
+`python scripts/bug_hunt.py test` is expected to fail on a fresh checkout. Every
+challenge starts red on `main`; that is the exercise, not a broken project.
+
+## Why this exists
+
+Most debugging practice is either a quiz with an answer or a large codebase
+where the bug is hidden from view. This playground is smaller and more honest:
+one project, one bug, one failing test. You can see the whole system, run it
+locally and explain the fix in a writeup.
+
+The challenges cover the failures that show up in real code: an off-by-one page
+boundary, a cache race, an overwritten counter, a wrong status code, a duplicate
+slug, a retried payment, a time-zone boundary, a half-applied transfer and an
+authorization check after the write. Each one leaves room for a small, correct
+fix and a clear explanation.
+
+## What you get
+
+- Nine challenges across easy, medium and hard.
+- A visible, deterministic `unittest` suite for every challenge.
+- Three hints per challenge, revealed one at a time.
+- A local result with JSON, Markdown and SVG output.
+- A `SOLUTION.md` writeup flow for a portfolio or a Discord post.
+- A reference fix on the `solutions` branch when you are stuck.
+- No backend, no database, no third-party package.
 
 ## Commands
 
@@ -38,6 +74,11 @@ The native test command for one challenge is also available:
 python -m unittest discover -s challenges/01-pagination-off-by-one/tests -v
 ```
 
+`python scripts/bug_hunt.py result` writes `.bug-hunt/result.json`,
+`.bug-hunt/result.md` and `.bug-hunt/result.svg`. It contains challenge status,
+level, hints used and elapsed time, with no personal data. `share` prints a
+copyable block and never uploads anything.
+
 ## Challenges
 
 | Level | Challenge | Focus |
@@ -52,23 +93,34 @@ python -m unittest discover -s challenges/01-pagination-off-by-one/tests -v
 | Hard | `08-partial-transaction` | transactions, rollback |
 | Hard | `09-auth-after-write` | authorization, side effects |
 
-Each challenge contains a scenario, a failing test suite, three hints, a
-`challenge.json`, and a reference solution on the `solutions` branch.
+## How it works
 
-## Share your progress
+Work inside one challenge at a time. Read the scenario, run the tests, form a
+hypothesis, and change the smallest amount of code that proves it. Do not edit
+the tests. The point is to understand the root cause, not to make the output
+look green.
 
-`python scripts/bug_hunt.py result` writes `.bug-hunt/result.json`,
-`.bug-hunt/result.md` and `.bug-hunt/result.svg`. The files contain challenge
-status, level, hints used and elapsed time, with no personal data.
+The tests are deterministic. They do not use the network, the clock or random
+values. If a test fails, the failure is in the project.
 
-`python scripts/bug_hunt.py share` prints a copyable result block.
-`python scripts/bug_hunt.py solution <slug>` creates a `SOLUTION.md` writeup in
-the challenge folder. See [docs/sharing.md](docs/sharing.md).
+A challenge contains a scenario, a failing test suite, three hints, a
+`challenge.json` and a reference solution on `solutions`. The `main` branch is
+intentionally red; `solutions` is the green reference. Do not merge `solutions`
+into `main`.
 
 ## German
 
 Die deutsche Einstiegsseite liegt in [README.de.md](README.de.md).
 
+## Community
+
+Built by [Wild Devs](https://wild-devs.net). Join the
+[Discord](https://discord.wild-devs.net) for questions, feedback and show and
+tell. Contributions are welcome; open an issue with a concrete challenge idea
+or a failing edge case.
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE). See [LICENSE](LICENSE) for the full text.
+
+Built by [Wild Devs](https://wild-devs.net).
