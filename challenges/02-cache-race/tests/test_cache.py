@@ -19,9 +19,11 @@ class CacheTests(unittest.TestCase):
             return {"value": calls}
 
         cache = ValueCache(loader)
-        first, second = asyncio.run(
-            asyncio.gather(cache.get("profile"), cache.get("profile"))
-        )
+
+        async def run():
+            return await asyncio.gather(cache.get("profile"), cache.get("profile"))
+
+        first, second = asyncio.run(run())
 
         self.assertEqual(calls, 1)
         self.assertEqual(first, second)
