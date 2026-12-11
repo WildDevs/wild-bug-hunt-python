@@ -2,7 +2,7 @@ import re
 
 
 def slugify(value):
-    return re.sub(r"[^a-zA-Z0-9]+", "-", value.strip()).strip("-")
+    return re.sub(r"[^a-z0-9]+", "-", value.strip().lower()).strip("-")
 
 
 def unique_slug(title, existing_slugs):

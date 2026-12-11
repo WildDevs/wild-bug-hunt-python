@@ -4,10 +4,12 @@ import asyncio
 class Counter:
     def __init__(self, store=None):
         self.store = store or MemoryStore()
+        self.lock = asyncio.Lock()
 
     async def increment(self):
-        current = await self.store.read()
-        await self.store.write(current + 1)
+        async with self.lock:
+            current = await self.store.read()
+            await self.store.write(current + 1)
 
     async def value(self):
         return await self.store.read()

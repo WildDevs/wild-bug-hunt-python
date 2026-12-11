@@ -4,7 +4,7 @@ class ValidationError(Exception):
 
 def status_for_error(error):
     if isinstance(error, ValidationError):
-        return 500
+        return 400
 
     return 500
 

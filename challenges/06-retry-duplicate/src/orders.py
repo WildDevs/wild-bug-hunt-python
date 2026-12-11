@@ -7,7 +7,12 @@ def submit_order(order, store, gateway, retries=1):
 
     for _attempt in range(retries + 1):
         try:
-            receipt = gateway.charge({"amount": order["amount"]})
+            receipt = gateway.charge(
+                {
+                    "amount": order["amount"],
+                    "idempotency_key": order["idempotency_key"],
+                }
+            )
             stored = {
                 "id": receipt["id"],
                 "amount": order["amount"],
