@@ -1,0 +1,10 @@
+[project]
+name = "wild-bug-hunt-python"
+version = "0.1.0"
+description = "Local Python debugging challenges for IT learners."
+requires-python = ">=3.13"
+license = { text = "MIT" }
+dependencies = []
+
+[tool.unittest]
+start-directory = "challenges"
