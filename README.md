@@ -1,9 +1,16 @@
 # Wild Bug Hunt: Python
 
-[![CI](https://img.shields.io/badge/CI-Gitea%20Actions-2088FF?logo=gitea&logoColor=white)](https://git.wild-devs.net/WildDevs/wild-bug-hunt-python/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Discord](https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.wild-devs.net)
-[![Python 3.13+](https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+<div align="center">
+
+<img src="docs/assets/hero-python.svg" alt="Wild Bug Hunt: Python terminal banner" width="900">
+
+<p><strong>Nine broken projects. One bug each. Learn to read the failure.</strong></p>
+
+<a href="https://git.wild-devs.net/WildDevs/wild-bug-hunt-python/actions"><img src="https://img.shields.io/badge/CI-Gitea%20Actions-2088FF?logo=gitea&logoColor=white" alt="CI"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+<a href="https://discord.wild-devs.net"><img src="https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
+
+</div>
 
 A hands-on debugging playground for IT learners. Nine small Python projects,
 each with one realistic bug and a failing test. Read the failure, form a
