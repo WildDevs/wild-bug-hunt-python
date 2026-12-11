@@ -7,6 +7,8 @@ fehlschlagenden Test. Repariere den Code, bis die Tests grün sind.
 Kein Konto, keine Cloud, kein Docker, keine Runtime-Dependencies. Python 3.13
 oder neuer reicht.
 
+Alle Sprach-Tracks stehen im [Wild-Bug-Hunt-Hub](https://git.wild-devs.net/WildDevs/wild-bug-hunt).
+
 ## Schnellstart
 
 ```bash
